@@ -1,0 +1,13 @@
+# MIRAI 首次公開清單。新增可公開檔案時，逐項加入例外。
+# 其他內容預設留在本機，包含模型、參考圖、內部文件與裝置資料。
+*
+!/.gitignore
+!/README.md
+!/RobotCore/
+!/RobotCore/robot.py
+!/RobotCore/robots.json
+!/RobotCore/test_robot.py
+!/docs/
+!/docs/images/
+!/docs/images/mirai-pets.png
+!/docs/images/asurada-v2.png

@@ -1,0 +1,6 @@
+{
+ "asurada_001":{"name":"阿斯拉","yaw_limit":135,"modules":["core","display","vision","audio","motion"],"happy":{"display":{"left":6,"right":6},"motion":{"eye_deg":45}}},
+ "momo_001":{"name":"桃桃兔","modules":["core","display","vision","audio","motion"],"happy":{"display":{"face":"smile","blush":true},"motion":{"ears":"up"}}},
+ "bobo_001":{"name":"波波魟","modules":["core","display","vision","audio","motion"],"happy":{"display":{"face":"laugh"},"motion":{"wings":"flap"}}},
+ "lulu_001":{"name":"露露貓","modules":["core","display","vision","audio","motion"],"happy":{"display":{"face":"squint"},"audio":{"sound":"purr"}}}
+}
