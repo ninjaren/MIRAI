@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MIRAI｜四款住在家裡的 AI 陪伴機器人</title>
-<meta name="description" content="MIRAI 是四款放在家裡的 AI 陪伴機器人。第一台原型波波魟正在開發，目標是在一群人說話時，看向叫它的那個人。">
+<meta name="description" content="MIRAI 是四款放在家裡的 AI 陪伴機器人，還有一台可以帶出門的 MIRAI Pocket。目前正在開發，先從 Pocket 做起。">
 <meta name="theme-color" content="#1F5F8F">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MIRAI｜叫它一聲，它會看向你">
@@ -23,6 +23,7 @@
 <header class="nav">
   <a class="logo" href="#top">MIRAI</a>
   <nav aria-label="頁面導覽">
+    <a href="#pocket">Pocket</a>
     <a href="#features">功能</a>
     <a href="#desktop">管理畫面</a>
     <a href="#safety">隱私與安全</a>
@@ -37,7 +38,7 @@
 <section class="hero">
   <div class="wrap hero-text">
     <h1><span>叫它一聲，</span><span>它會看向你</span></h1>
-    <p>MIRAI 是四款放在家裡的 AI 陪伴機器人。第一台原型波波魟正在開發，要先學會一件事：好幾個人在說話時，看向叫它的那個人。</p>
+    <p>MIRAI（<span class="ja" lang="ja">未来・ミライ</span>）是四款放在家裡的 AI 陪伴機器人。其中波波魟要先學會一件事：好幾個人在說話時，看向叫它的那個人。目前最先動手做的，是可以帶出門的 <a href="#pocket">MIRAI Pocket</a>。</p>
   </div>
   <div class="scene" id="scene">
     <noscript><img src="images/og.jpg" alt="波波魟開心地笑，兩側雙翼張開"></noscript>
@@ -57,7 +58,50 @@
 
 <section class="notice">
   <div class="wrap">
-    <p><strong>MIRAI 還在開發，沒有成品。</strong>這一頁介紹的是設計中的功能，操作畫面都是示意圖，人名與對話是虛構的。現在能實際執行的，是電腦上的<a href="#progress">離線模擬器</a>。</p>
+    <p><strong>MIRAI 還在開發，沒有成品。</strong>這一頁介紹的多半是設計中的功能，除非圖說另有註明，操作畫面都是示意圖，人名與對話是虛構的。現在能實際執行的，是 <a href="#pocket">Pocket 的實驗板</a>和電腦上的<a href="#progress">離線模擬器</a>。</p>
+  </div>
+</section>
+
+<!-- MIRAI Pocket，MVP -->
+<section id="pocket" class="pocket">
+  <div class="wrap">
+    <div class="meet">
+      <div>
+        <h2><span class="nb">先做出來的，</span><span class="nb">是帶得走的 Pocket</span></h2>
+        <p>MIRAI Pocket 是 MIRAI 的 MVP，也就是最先做出來驗證的版本。它拿掉輪子和攝影機，只留下聊天和表情，目標是小到可以帶出門。</p>
+        <p>現在還是桌上的實驗板，已經能連回家裡的桌機，收到 AI 的回覆就換上對應的表情。</p>
+      </div>
+      <figure class="device">
+        <div class="shell"><canvas id="pocket-face" width="960" height="720" role="img" aria-label="Pocket 的螢幕表情：待機"></canvas></div>
+        <div class="moods" role="group" aria-label="選擇 Pocket 的表情">
+          <button type="button" data-mood="idle">待機</button>
+          <button type="button" data-mood="happy">開心</button>
+          <button type="button" data-mood="love">喜歡</button>
+          <button type="button" data-mood="shy">害羞</button>
+          <button type="button" data-mood="wow">驚訝</button>
+          <button type="button" data-mood="think">思考</button>
+          <button type="button" data-mood="sad">難過</button>
+          <button type="button" data-mood="angry">生氣</button>
+          <button type="button" data-mood="sleep">睡覺</button>
+        </div>
+        <figcaption>按一個表情看看。臉照實驗板的繪圖程式重現，外殼是示意圖。</figcaption>
+      </figure>
+    </div>
+    <div class="traits">
+      <div><h3>回話時一起換表情</h3><p>AI 想好回答時，也會選一個合適的表情。目前有九種，沒事時會自己眨眼、東張西望。</p></div>
+      <div><h3>出門也能連回家</h3><p>用手機熱點連回家裡的桌機，全程加密，兩邊的金鑰對得上才接通。測試時切斷連線，它會自己重新接上。</p></div>
+      <div><h3>每一台都是自己的</h3><p>名字、個性、聲音和想讓它記住的事都能調整。家裡有兩台時各自分開，不會混在一起。</p></div>
+    </div>
+    <div class="now">
+      <figure class="ui">
+        <a href="images/pocket-settings.webp"><picture><source media="(max-width: 720px)" srcset="images/pocket-settings-phone.webp" width="780" height="2314"><img src="images/pocket-settings.webp" width="1760" height="1734" loading="lazy" alt="我的 Pocket 設定頁。左邊是表情預覽、名字小豆和已連線狀態，可以打招呼或試聽。右邊設定名字、個性、表情風格、聲音、語音朗讀，以及想讓它記住的事。"></picture></a>
+        <figcaption>實際的設定頁截圖，名字和內容是虛構的。這一頁在電腦上用模擬裝置測過，還沒接到實驗板。</figcaption>
+      </figure>
+      <div class="todo">
+        <div><h3>已經能做</h3><ul class="done"><li>彩色螢幕顯示九種表情</li><li>用手機熱點連回桌機，收到 AI 的文字回覆</li><li>斷線或重新開機後自動重連</li><li>在電腦上設定個性、試聽國語聲音</li></ul></div>
+        <div><h3>還在做</h3><ul><li>直接用國語說話聊天。麥克風和喇叭還沒接上，現在先打字</li><li>主動找你聊天，目前只在電腦上試過</li><li>電池、省電和外殼，外殼先以六公分見方試排</li><li>長時間使用的穩定度，以及回答是否切題</li></ul></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -223,7 +267,7 @@
       <figcaption>外觀原型的 3D 渲染圖。波波魟後來改成更小的版本，也拿掉了背上的小螢幕。</figcaption>
     </figure>
     <div class="pets">
-      <article><div data-badge="bobo" data-state="laugh"></div><h3>波波魟</h3><p>第一台要做出來的原型。圓滾滾的藍色身體，翅膀尖端往上翹。</p><p class="happy">開心時笑出來，拍動雙翼</p></article>
+      <article><div data-badge="bobo" data-state="laugh"></div><h3>波波魟</h3><p>四款裡最先做的原型。圓滾滾的藍色身體，翅膀尖端往上翹。</p><p class="happy">開心時笑出來，拍動雙翼</p></article>
       <article><div data-badge="momo" data-state="smile"></div><h3>桃桃兔</h3><p>粉白配色，平常一隻耳朵立著、一隻垂下，肚子上有草莓。</p><p class="happy">開心時臉紅，兩隻耳朵都豎起來</p></article>
       <article><div data-badge="lulu" data-state="squint"></div><h3>露露貓</h3><p>淡紫色的貓，眼睛裡有星星，肚子上是月亮和雲。</p><p class="happy">開心時瞇起眼睛，發出呼嚕聲</p></article>
     </div>
@@ -232,7 +276,8 @@
     <div class="wrap">
       <img src="images/render-asurada.webp" width="1215" height="810" loading="lazy" alt="阿斯拉的 3D 渲染圖，金屬灰頭部、中央四顆綠色透鏡、兩側紅色分段燈與履帶底盤">
       <div>
-        <h3>阿斯拉</h3>
+        <h3>阿斯拉 <span class="ja" lang="ja">アスラーダ</span></h3>
+        <p>造型以動畫《新世紀閃電霹靂車》的阿斯拉為原型參考。</p>
         <p>唯一走機械風格的一款。沒有臉，靠中央四顆綠色透鏡和兩側紅燈表達狀態，斜面螢幕顯示資訊。</p>
         <p>頭部可以左右各轉 135 度，四顆透鏡另外旋轉，兩個動作互不影響。</p>
         <p class="happy">開心時兩側紅燈全亮，透鏡旋轉 45 度</p>
@@ -267,7 +312,7 @@
   <div class="wrap">
     <div class="lead">
       <h2>目前做到哪裡</h2>
-      <p>離線模擬器已經可以執行，不需要任何硬體。它會列出機器人收到指令後要做的事，也會拒絕做不到的動作，例如叫波波魟轉頭。</p>
+      <p>這裡是放在家裡的四款，Pocket 的進度寫在<a href="#pocket">前面</a>。離線模擬器已經可以執行，不需要任何硬體。它會列出機器人收到指令後要做的事，也會拒絕做不到的動作，例如叫波波魟轉頭。</p>
     </div>
     <figure class="ui">
       <a href="images/terminal.webp"><img src="images/terminal.webp" width="2240" height="1034" loading="lazy" alt="終端機畫面。對波波魟送出 happy，輸出笑臉與拍動雙翼兩個事件。送出 yaw 則得到 ValueError。五項單元測試通過。"></a>
@@ -285,10 +330,10 @@
 <section class="wrap faq">
   <h2>常見問題</h2>
   <div>
-    <details><summary>現在買得到嗎？</summary><p>還沒有。目前沒有成品，可以先在電腦上執行模擬器。</p></details>
+    <details><summary>現在買得到嗎？</summary><p>還沒有。Pocket 還是實驗板，其他四款仍在設計，可以先在電腦上執行模擬器。</p></details>
     <details><summary>沒有網路時能聊天嗎？</summary><p>不能。聊天需要連到家裡的桌機，連不上時波波會停下動作，螢幕顯示「無法連接」。</p></details>
     <details><summary>需要什麼樣的電腦？</summary><p>一台平常開著的 Windows 桌機，用來處理語音、回答和記憶。建議規格要等原型測試後才能確定。</p></details>
-    <details><summary>可以帶出門嗎？</summary><p>規劃中會支援用手機熱點連回家裡的桌機，身分驗證和加密的要求與在家時相同。連線方式還要測試。</p></details>
+    <details><summary>可以帶出門嗎？</summary><p>Pocket 就是為了帶出門做的，實驗板已經用手機熱點連回家裡的桌機。電池和外殼還沒完成，現在還不能真的帶著走。放在家裡的四款也規劃支援手機熱點，連線方式還要測試。</p></details>
     <details><summary>攝影機會一直開著上傳嗎？</summary><p>不會。找臉和追蹤都在機身上完成，只有需要確認是誰時，才加密傳送一張裁切後的臉部影像給家裡的桌機。</p></details>
   </div>
 </section>
@@ -305,5 +350,6 @@
 
 <script src="robots.js"></script>
 <script src="main.js"></script>
+<script src="pocket.js"></script>
 </body>
 </html>
