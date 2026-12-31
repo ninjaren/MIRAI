@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIRAI｜四款住在家裡的 AI 陪伴機器人</title>
+<meta name="description" content="MIRAI 是四款放在家裡的 AI 陪伴機器人。第一台原型波波魟正在開發，目標是在一群人說話時，看向叫它的那個人。">
+<meta name="theme-color" content="#1F5F8F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MIRAI｜叫它一聲，它會看向你">
+<meta property="og:description" content="四款住在家裡的 AI 陪伴機器人，第一台原型波波魟正在開發。">
+<!-- 網址確定後，請把下一行改成完整網址，社群分享才會顯示縮圖。 -->
+<meta property="og:image" content="images/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#features">跳到功能介紹</a>
+
+<header class="nav">
+  <a class="logo" href="#top">MIRAI</a>
+  <nav aria-label="頁面導覽">
+    <a href="#features">功能</a>
+    <a href="#desktop">管理畫面</a>
+    <a href="#safety">隱私與安全</a>
+    <a href="#robots">四款機器人</a>
+    <a href="#progress">開發進度</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- 首屏：可以按的互動示意 -->
+<section class="hero">
+  <div class="wrap hero-text">
+    <h1><span>叫它一聲，</span><span>它會看向你</span></h1>
+    <p>MIRAI 是四款放在家裡的 AI 陪伴機器人。第一台原型波波魟正在開發，要先學會一件事：好幾個人在說話時，看向叫它的那個人。</p>
+  </div>
+  <div class="scene" id="scene">
+    <noscript><img src="images/og.jpg" alt="波波魟開心地笑，兩側雙翼張開"></noscript>
+  </div>
+  <div class="calls">
+    <div class="wrap">
+      <div class="call-buttons" role="group" aria-label="選擇誰叫波波">
+        <button type="button" data-call="left">左邊的人叫波波</button>
+        <button type="button" data-call="me">我叫波波</button>
+        <button type="button" data-call="right">右邊的人叫波波</button>
+        <button type="button" data-call="both">兩邊同時叫</button>
+      </div>
+      <p class="call-status" id="status" aria-live="polite">按一個按鈕，看波波怎麼反應。</p>
+    </div>
+  </div>
+</section>
+
+<section class="notice">
+  <div class="wrap">
+    <p><strong>MIRAI 還在開發，沒有成品。</strong>這一頁介紹的是設計中的功能，操作畫面都是示意圖，人名與對話是虛構的。現在能實際執行的，是電腦上的<a href="#progress">離線模擬器</a>。</p>
+  </div>
+</section>
+
+<!-- 功能 -->
+<section id="features" class="wrap features">
+  <div class="lead">
+    <h2><span class="nb">一次對話，</span><span class="nb">波波會做六件事</span></h2>
+    <p>從聽到自己的名字開始，到記住你說過的事。以下以波波魟為例，其他三款沿用同一套流程，換上自己的表情和動作。</p>
+  </div>
+
+  <div class="step pair">
+    <article>
+      <span class="spot" aria-hidden="true">1</span>
+      <h3>聽出聲音從哪裡來</h3>
+      <p>波波身上有四顆麥克風，分別在左前、右前、右後和左後。同一句話傳到每顆麥克風的時間差了一點點，波波用這個差距估算方向。</p>
+      <ul>
+        <li>聽到「波波」才開始互動，一般聊天和電視聲會略過</li>
+        <li>方向在機身上直接計算，不必等桌機回覆</li>
+        <li>自己在說話時，會先扣掉喇叭的聲音</li>
+      </ul>
+    </article>
+    <article>
+      <span class="spot" aria-hidden="true">2</span>
+      <h3>決定看向誰</h3>
+      <p>攝影機找出畫面裡的每張臉，各給一個暫時的編號。波波比對聲音方向和臉的位置，挑出最可能在叫它的人。</p>
+      <ul>
+        <li>選定之後會一直看著同一個人，不會東張西望</li>
+        <li>別人明確叫了「波波」，才考慮換人</li>
+        <li>這一步只需要知道「有一張臉在那裡」，不需要知道是誰</li>
+      </ul>
+    </article>
+    <figure>
+      <a href="images/tracking.webp"><img src="images/tracking.webp" width="2240" height="1286" loading="lazy" alt="左側是波波魟的視角，三張臉各有編號和角度，左邊的人喊波波並被標成黃色。右側是俯視圖，黃色扇形標出聲音來自左前方，與目標 1 重疊。"></a>
+      <figcaption>示意圖，設計中。畫出機身內部的判斷過程，實際使用時不會把這個畫面傳出去。</figcaption>
+    </figure>
+    <div class="cases">
+      <h4>遇到這些情況時</h4>
+      <dl>
+        <div><dt>兩個人同時叫</dt><dd>先看著原本的方向，再問「是誰在叫我？」</dd></div>
+        <div><dt>兩個人坐得很近</dt><dd>分不清楚就不亂猜，維持原本對象或開口問</dd></div>
+        <div><dt>聲音來自鏡頭外</dt><dd>能轉頭的機型會在安全範圍內找人，但不會因為聲音就自己開走</dd></div>
+        <div><dt>說話的人離開了</dt><dd>結束追蹤，也丟掉還沒回來的辨識結果</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="step">
+    <article>
+      <span class="spot" aria-hidden="true">3</span>
+      <h3>用表情回應</h3>
+      <div>
+        <p>正面是一片 4.3 吋觸控螢幕，眼睛和嘴巴都畫在上面。波波看向你的時候，眼神會跟著轉。說話時，嘴型跟著聲音開合。</p>
+        <p>動畫存在機身裡，所以眨眼和轉動視線不受網路快慢影響。開心時還會拍動兩側的翅膀。</p>
+      </div>
+    </article>
+    <figure>
+      <a href="images/faces.webp"><img src="images/faces.webp" width="2240" height="1026" loading="lazy" alt="八種螢幕表情：待機、聆聽、思考、說話、開心、詢問、休息，以及無法連接。"></a>
+      <figcaption>示意圖，設計中。</figcaption>
+    </figure>
+  </div>
+
+  <div class="step">
+    <article>
+      <span class="spot" aria-hidden="true">4</span>
+      <h3>聽懂，再開口</h3>
+      <div>
+        <p>波波把你說的話加密傳給家裡的桌機。桌機負責把語音轉成文字、想好回答、合成聲音，再傳回來由波波說出口。</p>
+        <p>需要大量運算的工作都放在桌機，機身就能做得小一點、輕一點。</p>
+      </div>
+    </article>
+    <figure>
+      <a href="images/talk.webp"><img src="images/talk.webp" width="2240" height="860" loading="lazy" alt="三格畫面。聽：波波，明天要帶什麼。想：語音加密送到桌機，轉成文字並查詢記憶。說：明天有體育課，記得帶水壺。"></a>
+      <figcaption>示意圖，設計中。</figcaption>
+    </figure>
+  </div>
+
+  <div class="step">
+    <article>
+      <span class="spot" aria-hidden="true">5</span>
+      <h3>記得你說過的事</h3>
+      <div>
+        <p>每台機器人有自己的名字、個性、聲音和記憶。你可以調整它多活潑、多愛發問，也能看到它記得哪些事。</p>
+        <p>記錯了，或不想讓它記得，直接刪掉那一條。</p>
+      </div>
+    </article>
+    <figure class="ui">
+      <a href="images/persona.webp"><img src="images/persona.webp" width="2240" height="1282" loading="lazy" alt="個性與記憶設定畫面。左邊調整名字、活潑、話多、好奇程度與聲音，右邊列出波波記得的四件事，每件事都能刪除。"></a>
+      <figcaption>示意圖。桌機管理畫面會在波波魟原型之後製作，版面可能改變。</figcaption>
+    </figure>
+  </div>
+
+  <div class="step">
+    <article>
+      <span class="spot" aria-hidden="true">6</span>
+      <h3>需要時才認人</h3>
+      <div>
+        <p>想讓波波叫出名字，要先在桌機上加入這個人。對話需要用到身分時，波波才會裁下對方的臉，加密送回桌機比對。</p>
+        <p>只是路過，或同一個人繼續聊，都不會重複傳送。</p>
+      </div>
+    </article>
+    <figure class="ui">
+      <a href="images/people.webp"><img src="images/people.webp" width="2240" height="1402" loading="lazy" alt="認識的人名單，有小雨、阿澤和奶奶。下方說明遇到不認識的人時會正常聊天，但不會記住長相。"></a>
+      <figcaption>示意圖。桌機管理畫面會在波波魟原型之後製作，版面可能改變。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 桌機管理 -->
+<section id="desktop" class="desktop">
+  <div class="wrap">
+    <div class="lead">
+      <h2>在桌機上看它過得怎樣</h2>
+      <p>打開管理畫面，就知道波波正在跟誰說話、看向哪裡、四塊控制板是否正常。需要時，一個按鈕就能停下所有動作。</p>
+    </div>
+    <figure class="ui">
+      <a href="images/overview.webp"><img src="images/overview.webp" width="2240" height="1382" loading="lazy" alt="總覽畫面。標題是正在和小雨說話，左邊是波波目前的表情，右邊列出注視方向、對象、聲音、雙翼與履帶狀態，還有紅色的停止所有動作按鈕。"></a>
+      <figcaption>示意圖。這裡只顯示狀態，不會出現攝影機畫面。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 隱私與安全 -->
+<section id="safety" class="safety">
+  <div class="wrap">
+    <div class="lead">
+      <h2><span class="nb">會看、會聽，</span><span class="nb">所以先把界線講清楚</span></h2>
+      <p>波波有攝影機和麥克風，也會動。以下是第一版就要做到的要求，還沒通過測試之前，不會接上真實影音和馬達。</p>
+    </div>
+    <div class="rules">
+      <div><h3>預設不錄影、不錄音</h3><p>不會持續上傳畫面。叫了名字之後，才傳送這次互動需要的聲音，用完就刪。</p></div>
+      <div><h3>只跟自己家的桌機說話</h3><p>機器人和桌機會互相確認身分，任何一方不對就不連線，也不會改用沒加密的方式。</p></div>
+      <div><h3>陌生人不會被記住</h3><p>人臉資料加密存在桌機。不認識的人不會自動加入名單，認出是誰也不等於可以操作敏感功能。</p></div>
+      <div><h3>動作指令只維持 0.3 秒</h3><p>沒有持續收到新指令就會停下。急停按鈕獨立運作，按下之後不會自己恢復。</p></div>
+    </div>
+    <figure class="ui">
+      <a href="images/privacy.webp"><img src="images/privacy.webp" width="2240" height="1222" loading="lazy" alt="隱私與連線畫面。保存影像與保存聲音預設關閉，右側表格列出最近傳到桌機的資料、用途，以及都已刪除。"></a>
+      <figcaption>示意圖。傳過什麼、用在哪裡、是否已刪除，都查得到。</figcaption>
+    </figure>
+    <div class="offline">
+      <div id="offline-bobo" class="offline-bobo"></div>
+      <div>
+        <h3>連不上桌機時</h3>
+        <ol>
+          <li>馬上停止動作，清掉還沒做的指令</li>
+          <li>停止擷取和傳送影像、聲音</li>
+          <li>螢幕顯示「無法連接」，自動嘗試重新連線</li>
+          <li>連上之後重新開始，不會補做先前的動作</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 四款機器人 -->
+<section id="robots" class="robots">
+  <div class="wrap">
+    <div class="lead">
+      <h2>四款機器人，各有各的開心</h2>
+      <p>內部架構相同，外型、表情、聲音和個性分開設定。對它們送出同一個「開心」指令，會得到四種反應，這部分現在就能在模擬器裡試。</p>
+    </div>
+    <figure>
+      <img src="images/render-pets.webp" width="1500" height="720" loading="lazy" alt="三款寵物機器人的 3D 渲染圖，左為粉白色桃桃兔，中間是藍色波波魟，右為淡紫色露露貓">
+      <figcaption>外觀原型的 3D 渲染圖。波波魟後來改成更小的版本，也拿掉了背上的小螢幕。</figcaption>
+    </figure>
+    <div class="pets">
+      <article><div data-badge="bobo" data-state="laugh"></div><h3>波波魟</h3><p>第一台要做出來的原型。圓滾滾的藍色身體，翅膀尖端往上翹。</p><p class="happy">開心時笑出來，拍動雙翼</p></article>
+      <article><div data-badge="momo" data-state="smile"></div><h3>桃桃兔</h3><p>粉白配色，平常一隻耳朵立著、一隻垂下，肚子上有草莓。</p><p class="happy">開心時臉紅，兩隻耳朵都豎起來</p></article>
+      <article><div data-badge="lulu" data-state="squint"></div><h3>露露貓</h3><p>淡紫色的貓，眼睛裡有星星，肚子上是月亮和雲。</p><p class="happy">開心時瞇起眼睛，發出呼嚕聲</p></article>
+    </div>
+  </div>
+  <div class="asurada">
+    <div class="wrap">
+      <img src="images/render-asurada.webp" width="1215" height="810" loading="lazy" alt="阿斯拉的 3D 渲染圖，金屬灰頭部、中央四顆綠色透鏡、兩側紅色分段燈與履帶底盤">
+      <div>
+        <h3>阿斯拉</h3>
+        <p>唯一走機械風格的一款。沒有臉，靠中央四顆綠色透鏡和兩側紅燈表達狀態，斜面螢幕顯示資訊。</p>
+        <p>頭部可以左右各轉 135 度，四顆透鏡另外旋轉，兩個動作互不影響。</p>
+        <p class="happy">開心時兩側紅燈全亮，透鏡旋轉 45 度</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 內部分工 -->
+<section id="inside" class="wrap inside">
+  <div class="lead">
+    <h2>機身負責反應，桌機負責思考</h2>
+    <p>找臉、判斷聲音方向、表情和動作都在機身上完成，不用等網路。四塊控制板各管一件事，其中一塊出問題，負責動作的那塊會自己停下來。</p>
+  </div>
+  <div class="arch">
+    <div class="pc"><h3>家裡的 Windows 桌機</h3><p>聽懂語音、想回答、合成聲音、辨識身分、保存記憶</p></div>
+    <p class="link"><span>Wi-Fi，全程加密</span></p>
+    <div class="body">
+      <h3>機器人機身</h3>
+      <ul>
+        <li><b>主控</b><span>唯一能連到外面的一塊。驗證桌機、選擇互動對象、協調其他三塊</span><small>ESP32-S3</small></li>
+        <li><b>感知</b><span>追蹤人臉、估算聲音方向、收音和播放</span><small>ESP32-P4</small></li>
+        <li><b>顯示</b><span>繪製表情、眼神、嘴型，控制燈光和觸控</span><small>ESP32-P4</small></li>
+        <li><b>動作</b><span>控制雙翼和履帶，獨立計時，逾時就停</span><small>ESP32-S3</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 進度 -->
+<section id="progress" class="progress">
+  <div class="wrap">
+    <div class="lead">
+      <h2>目前做到哪裡</h2>
+      <p>離線模擬器已經可以執行，不需要任何硬體。它會列出機器人收到指令後要做的事，也會拒絕做不到的動作，例如叫波波魟轉頭。</p>
+    </div>
+    <figure class="ui">
+      <a href="images/terminal.webp"><img src="images/terminal.webp" width="2240" height="1034" loading="lazy" alt="終端機畫面。對波波魟送出 happy，輸出笑臉與拍動雙翼兩個事件。送出 yaw 則得到 ValueError。五項單元測試通過。"></a>
+      <figcaption>這張不是示意圖，文字是模擬器的實際輸出，重新排版後截圖。</figcaption>
+    </figure>
+    <p class="cta"><a class="button" href="https://github.com/ninjaren/MIRAI">在 GitHub 取得模擬器</a><span>需要 Python 3.10 以上</span></p>
+    <div class="todo">
+      <div><h3>已完成</h3><ul class="done"><li>四款機器人的外觀原型</li><li>離線模擬器與五項單元測試</li><li>四塊控制板的分工</li></ul></div>
+      <div><h3>接下來</h3><ul><li>測試控制板之間的通訊，以及斷線後能否停下</li><li>機器人與桌機互相驗證身分</li><li>四顆麥克風同步收音、多人追蹤</li><li>螢幕表情、眼神和嘴型</li><li>波波魟桌上原型，先用指示燈代替馬達驗證安全</li><li>桌機管理畫面</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 常見問題 -->
+<section class="wrap faq">
+  <h2>常見問題</h2>
+  <div>
+    <details><summary>現在買得到嗎？</summary><p>還沒有。目前沒有成品，可以先在電腦上執行模擬器。</p></details>
+    <details><summary>沒有網路時能聊天嗎？</summary><p>不能。聊天需要連到家裡的桌機，連不上時波波會停下動作，螢幕顯示「無法連接」。</p></details>
+    <details><summary>需要什麼樣的電腦？</summary><p>一台平常開著的 Windows 桌機，用來處理語音、回答和記憶。建議規格要等原型測試後才能確定。</p></details>
+    <details><summary>可以帶出門嗎？</summary><p>規劃中會支援用手機熱點連回家裡的桌機，身分驗證和加密的要求與在家時相同。連線方式還要測試。</p></details>
+    <details><summary>攝影機會一直開著上傳嗎？</summary><p>不會。找臉和追蹤都在機身上完成，只有需要確認是誰時，才加密傳送一張裁切後的臉部影像給家裡的桌機。</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="logo">MIRAI</p>
+    <p>開發中的個人專案。頁面上的功能與外觀可能隨原型測試調整。</p>
+    <p><a href="https://github.com/ninjaren/MIRAI">GitHub</a></p>
+  </div>
+</footer>
+
+<script src="robots.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
