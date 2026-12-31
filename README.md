@@ -1,6 +1,7 @@
 <h1 align="center">MIRAI</h1>
 <p align="center"><strong>四款 AI 陪伴機器人，共用一套控制架構</strong></p>
 <p align="center">RobotCore 0.1 · Python 3.10+ · Blender 外觀原型</p>
+<p align="center"><a href="https://mirai.allenlin.workers.dev/"><strong>打開介紹網站</strong></a></p>
 
 ![三款履帶式機器人的 Blender 渲染圖，左為粉白色的桃桃兔，中間是展開藍色雙翼的波波魟，右為淡紫色的露露貓](docs/images/mirai-pets.png)
 
@@ -9,6 +10,8 @@
 想像三個人坐在桌邊，其中一個人喊了聲「波波！」。波波魟的眼睛先看向聲音傳來的方向，接著彎成兩道笑眼，雙翼也跟著拍了兩下。
 
 這是 MIRAI 第一台原型 **波波魟** 想做到的互動。最先要解決的問題是，鏡頭裡有好幾張臉時，波波該看向誰？
+
+[MIRAI 介紹網站](https://mirai.allenlin.workers.dev/)的首頁可以直接試這段互動，按下按鈕，看波波轉眼看向叫牠的人。網站也用示意圖介紹聊天、認人、隱私設定和桌機管理畫面，網頁原始碼放在 [website/public](website/public)。
 
 **目前可以在電腦上執行離線模擬器**，比較四款機器人收到同一個指令時會產生哪些事件。視聽追蹤、螢幕動畫、馬達控制及桌機 AI 服務仍在設計階段。頁面中的圖片都是 Blender 渲染圖。
 
@@ -113,4 +116,4 @@ flowchart TB
 - [ ] 四路收音同步、多人追蹤及雙屏表情整合
 - [ ] 波波魟桌面原型、動力安全驗證與履帶測試
 
-本頁展示的外觀模型仍在設計階段。公開內容包含模擬器、測試與渲染圖，Blender 原始檔及機構設計資料保留於本機。
+本頁展示的外觀模型仍在設計階段。公開內容包含模擬器、測試、渲染圖與介紹網站，Blender 原始檔及機構設計資料保留於本機。
