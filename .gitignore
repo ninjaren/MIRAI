@@ -3,6 +3,7 @@
 *
 !/.gitignore
 !/README.md
+!/wrangler.jsonc
 !/RobotCore/
 !/RobotCore/robot.py
 !/RobotCore/robots.json

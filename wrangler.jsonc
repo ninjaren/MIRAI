@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers 部署設定：只發布 website/public 內的靜態網頁，沒有伺服器程式。
+  // name 必須與 Cloudflare 後台的 Worker 名稱相同。
+  "name": "mirai",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./website/public"
+  }
+}
